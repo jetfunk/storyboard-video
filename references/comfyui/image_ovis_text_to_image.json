@@ -1,0 +1,141 @@
+{
+  "9": {
+    "inputs": {
+      "filename_prefix": "Ovis_2.5",
+      "images": [
+        "57:43",
+        0
+      ]
+    },
+    "class_type": "SaveImage",
+    "_meta": {
+      "title": "保存图像"
+    }
+  },
+  "57:40": {
+    "inputs": {
+      "vae_name": "ae.safetensors"
+    },
+    "class_type": "VAELoader",
+    "_meta": {
+      "title": "加载VAE"
+    }
+  },
+  "57:43": {
+    "inputs": {
+      "samples": [
+        "57:44",
+        0
+      ],
+      "vae": [
+        "57:40",
+        0
+      ]
+    },
+    "class_type": "VAEDecode",
+    "_meta": {
+      "title": "VAE解码"
+    }
+  },
+  "57:46": {
+    "inputs": {
+      "unet_name": "ovis_image_bf16.safetensors",
+      "weight_dtype": "default"
+    },
+    "class_type": "UNETLoader",
+    "_meta": {
+      "title": "UNet加载器"
+    }
+  },
+  "57:39": {
+    "inputs": {
+      "clip_name": "ovis_2.5.safetensors",
+      "type": "ovis",
+      "device": "default"
+    },
+    "class_type": "CLIPLoader",
+    "_meta": {
+      "title": "加载CLIP"
+    }
+  },
+  "57:44": {
+    "inputs": {
+      "seed": 741397666259461,
+      "steps": 20,
+      "cfg": 5,
+      "sampler_name": "euler",
+      "scheduler": "simple",
+      "denoise": 1,
+      "model": [
+        "57:47",
+        0
+      ],
+      "positive": [
+        "57:45",
+        0
+      ],
+      "negative": [
+        "57:49",
+        0
+      ],
+      "latent_image": [
+        "57:41",
+        0
+      ]
+    },
+    "class_type": "KSampler",
+    "_meta": {
+      "title": "K采样器"
+    }
+  },
+  "57:41": {
+    "inputs": {
+      "width": 1280,
+      "height": 768,
+      "batch_size": 1
+    },
+    "class_type": "EmptySD3LatentImage",
+    "_meta": {
+      "title": "空Latent图像（SD3）"
+    }
+  },
+  "57:49": {
+    "inputs": {
+      "text": "",
+      "clip": [
+        "57:39",
+        0
+      ]
+    },
+    "class_type": "CLIPTextEncode",
+    "_meta": {
+      "title": "CLIP文本编码"
+    }
+  },
+  "57:47": {
+    "inputs": {
+      "shift": 3,
+      "model": [
+        "57:46",
+        0
+      ]
+    },
+    "class_type": "ModelSamplingAuraFlow",
+    "_meta": {
+      "title": "采样算法（AuraFlow）"
+    }
+  },
+  "57:45": {
+    "inputs": {
+      "text": "鮮豔3D動畫風格，收容所檢查室，白天，橘黑白相間的三花小貓，腫脹的身體，輕微漂浮在檢查台上方，小腳懸空，大眼睛，明亮色彩，診所但溫暖的光線，幽默的氛圍，低角度鏡頭，不要真人照片，不要寫實皮膚，不要 3D 擬真，不要成人電影感，不要血腥，不要獵奇，不要恐怖片海報風。",
+      "clip": [
+        "57:39",
+        0
+      ]
+    },
+    "class_type": "CLIPTextEncode",
+    "_meta": {
+      "title": "CLIP文本编码"
+    }
+  }
+}

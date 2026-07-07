@@ -1,0 +1,217 @@
+{
+  "76": {
+    "inputs": {
+      "value": "Flat illustration style, modern government office, daytime, 35-year-old female expert, wearing round glasses, white professional blouse, clean and neat bun hairstyle, holding a digital tablet with a shield icon, professional and serious expression, bright office background, warm color tone, soft studio lighting, professional atmosphere, medium shot, symmetrical composition, no real photo, no realistic skin, no 3D photorealism, no adult film look, no gore, no grotesque elements, no horror poster style."
+    },
+    "class_type": "PrimitiveStringMultiline",
+    "_meta": {
+      "title": "Prompt"
+    }
+  },
+  "78": {
+    "inputs": {
+      "filename_prefix": "Flux2-Klein",
+      "images": [
+        "77:82",
+        0
+      ]
+    },
+    "class_type": "SaveImage",
+    "_meta": {
+      "title": "保存图像"
+    }
+  },
+  "77:80": {
+    "inputs": {
+      "sampler_name": "euler"
+    },
+    "class_type": "KSamplerSelect",
+    "_meta": {
+      "title": "K采样器选择"
+    }
+  },
+  "77:81": {
+    "inputs": {
+      "noise": [
+        "77:86",
+        0
+      ],
+      "guider": [
+        "77:90",
+        0
+      ],
+      "sampler": [
+        "77:80",
+        0
+      ],
+      "sigmas": [
+        "77:93",
+        0
+      ],
+      "latent_image": [
+        "77:83",
+        0
+      ]
+    },
+    "class_type": "SamplerCustomAdvanced",
+    "_meta": {
+      "title": "自定义采样器（高级）"
+    }
+  },
+  "77:82": {
+    "inputs": {
+      "samples": [
+        "77:81",
+        0
+      ],
+      "vae": [
+        "77:89",
+        0
+      ]
+    },
+    "class_type": "VAEDecode",
+    "_meta": {
+      "title": "VAE解码"
+    }
+  },
+  "77:83": {
+    "inputs": {
+      "width": [
+        "77:84",
+        0
+      ],
+      "height": [
+        "77:85",
+        0
+      ],
+      "batch_size": 1
+    },
+    "class_type": "EmptyFlux2LatentImage",
+    "_meta": {
+      "title": "空Latent图像（Flux2）"
+    }
+  },
+  "77:84": {
+    "inputs": {
+      "value": 1280
+    },
+    "class_type": "PrimitiveInt",
+    "_meta": {
+      "title": "Width"
+    }
+  },
+  "77:85": {
+    "inputs": {
+      "value": 720
+    },
+    "class_type": "PrimitiveInt",
+    "_meta": {
+      "title": "Height"
+    }
+  },
+  "77:86": {
+    "inputs": {
+      "noise_seed": 695459988453560
+    },
+    "class_type": "RandomNoise",
+    "_meta": {
+      "title": "随机噪波"
+    }
+  },
+  "77:87": {
+    "inputs": {
+      "unet_name": "flux-2-klein-4b.safetensors",
+      "weight_dtype": "default"
+    },
+    "class_type": "UNETLoader",
+    "_meta": {
+      "title": "UNet加载器"
+    }
+  },
+  "77:88": {
+    "inputs": {
+      "clip_name": "qwen_3_4b.safetensors",
+      "type": "flux2",
+      "device": "default"
+    },
+    "class_type": "CLIPLoader",
+    "_meta": {
+      "title": "加载CLIP"
+    }
+  },
+  "77:89": {
+    "inputs": {
+      "vae_name": "flux2-vae.safetensors"
+    },
+    "class_type": "VAELoader",
+    "_meta": {
+      "title": "加载VAE"
+    }
+  },
+  "77:90": {
+    "inputs": {
+      "cfg": 1,
+      "model": [
+        "77:87",
+        0
+      ],
+      "positive": [
+        "77:92",
+        0
+      ],
+      "negative": [
+        "77:91",
+        0
+      ]
+    },
+    "class_type": "CFGGuider",
+    "_meta": {
+      "title": "CFG引导器"
+    }
+  },
+  "77:91": {
+    "inputs": {
+      "conditioning": [
+        "77:92",
+        0
+      ]
+    },
+    "class_type": "ConditioningZeroOut",
+    "_meta": {
+      "title": "条件零化"
+    }
+  },
+  "77:92": {
+    "inputs": {
+      "text": [
+        "76",
+        0
+      ],
+      "clip": [
+        "77:88",
+        0
+      ]
+    },
+    "class_type": "CLIPTextEncode",
+    "_meta": {
+      "title": "CLIP Text Encode (Positive Prompt)"
+    }
+  },
+  "77:93": {
+    "inputs": {
+      "steps": 4,
+      "width": [
+        "77:84",
+        0
+      ],
+      "height": [
+        "77:85",
+        0
+      ]
+    },
+    "class_type": "Flux2Scheduler",
+    "_meta": {
+      "title": "Flux2调度器"
+    }
+  }
+}

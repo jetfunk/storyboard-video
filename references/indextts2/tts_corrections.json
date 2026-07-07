@@ -1,0 +1,60 @@
+{
+  "_description": "IndexTTS2 中文多音字校正表 — 僅作為拼音模式不可用時的備案。",
+
+  "_subtitle_warning": "⚠ 此檔案的校正方式為「文字替換」（如「接著」→「接下來」），會改變原文詞彙。若你需要搭配字幕，請優先使用拼音模式（pip install pypinyin + --pinyin），拼音只改變讀音不改變文字。使用此校正檔案代表你接受字幕與語音可能不一致。",
+
+  "_usage": "若 IndexTTS2 不吃拼音，又無法接受文字替換，請考慮換用支援中文 G2P 前端的 TTS 引擎（如 GPT-SoVITS v3、CosyVoice 2.0）。",
+
+  "corrections": [
+    {
+      "pattern": "接著",
+      "replacement": "接下來",
+      "reason": "「著」被誤讀為 zhù，應讀 zhe 輕聲",
+      "subtitle_safe": false
+    },
+    {
+      "pattern": "著手",
+      "replacement": "開始",
+      "reason": "「著」讀 zhuó，模型常誤讀為 zhù",
+      "subtitle_safe": false
+    },
+    {
+      "pattern": "著重",
+      "replacement": "注重",
+      "reason": "「著」讀 zhuó，避免誤讀",
+      "subtitle_safe": false
+    },
+    {
+      "pattern": "著急",
+      "replacement": "焦急",
+      "reason": "「著」讀 zháo，模型常誤讀為 zhù",
+      "subtitle_safe": false
+    },
+    {
+      "pattern": "便宜",
+      "replacement": "平價",
+      "reason": "「便」讀 pián，模型常誤讀為 biàn",
+      "subtitle_safe": false
+    },
+    {
+      "pattern": "得空",
+      "replacement": "有空",
+      "reason": "「得」讀 děi，避免誤讀為 de",
+      "subtitle_safe": false
+    },
+    {
+      "pattern": "率領",
+      "replacement": "帶領",
+      "reason": "「率」讀 shuài，若誤讀為 lǜ 可改為「帶領」",
+      "subtitle_safe": false
+    },
+    {
+      "pattern": "地([說走想])",
+      "replacement": "的$1",
+      "reason": "「地」de 輕聲誤讀為 dì，用「的」替代",
+      "subtitle_safe": false
+    }
+  ],
+
+  "_note": "如果你發現 IndexTTS2 支援拼音內嵌標記（如 {pinyin} 或 [pinyin]），可將 replacement 改為拼音格式，這樣就不會改變漢字。但這取決於你的 IndexTTS2 版本。"
+}
